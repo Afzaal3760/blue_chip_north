@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Adapted card hover effect from supplied Uiverse.io source. */
+@layer components {
+  .bc-what-card {
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.8s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.8s ease;
+  }
+
+  .bc-what-card::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(145deg, #d7ecff 0%, #a9d4ff 35%, #79b7f2 68%, #c4e4ff 100%);
+    transition: width 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .bc-what-card:hover::before,
+  .bc-what-card:focus-within::before {
+    width: 100%;
+  }
+
+  .bc-what-card:hover,
+  .bc-what-card:focus-within {
+    box-shadow: 0 14px 32px rgb(0 74 173 / 15%);
+  }
+
+  .bc-what-card-icon {
+    transition: background 0.7s ease, color 0.7s ease, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.7s ease;
+  }
+
+  .bc-what-card:hover .bc-what-card-icon,
+  .bc-what-card:focus-within .bc-what-card-icon {
+    transform: rotate(-8deg) scale(1.08);
+    background: linear-gradient(145deg, #ffffff 0%, #d9edff 100%);
+    color: #0755bd;
+    box-shadow: 0 8px 22px rgb(0 74 173 / 22%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bc-what-card,
+    .bc-what-card-icon,
+    .bc-what-card::before { transition: none; }
+  }
+}
+
+/* Adapted diagonal-fill CTA effect from the user supplied source. */
+@layer components {
+  .bc-ripple-cta {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    outline: 2px solid transparent;
+    transition: color 1s ease, transform 1s ease, outline-color 1s ease, box-shadow 1s ease;
+  }
+
+  .bc-ripple-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -10%;
+    z-index: 0;
+    width: 130%;
+    height: 100%;
+    background: #39c6c8;
+    transform: translateX(-120%) skewX(45deg);
+    transform-origin: center;
+    transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .bc-ripple-cta > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .bc-ripple-cta:hover,
+  .bc-ripple-cta:focus-visible {
+    color: white;
+    transform: scale(1.04);
+    outline-color: #80c8ff;
+    box-shadow: 0 5px 19px -4px rgb(0 74 173 / 55%);
+  }
+
+  .bc-ripple-cta:hover::before,
+  .bc-ripple-cta:focus-visible::before {
+    transform: translateX(120%) skewX(45deg);
+  }
+
+  .bc-ripple-cta:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bc-ripple-cta,
+    .bc-ripple-cta::before { transition: none; }
+  }
+}
+
+@layer components {
+  .btn-motion {
+    letter-spacing: 0.02em;
+    transition: letter-spacing 0.35s ease, color 0.35s ease, background-color 0.35s ease,
+      box-shadow 0.35s ease, transform 0.18s ease;
+  }
+
+  .btn-motion-blue:hover {
+    letter-spacing: 0.09em;
+    background-color: #0088ff;
+    color: #fff;
+    box-shadow: 0 7px 26px rgb(0 91 210 / 32%);
+  }
+
+  .btn-motion-light:hover {
+    letter-spacing: 0.09em;
+    background-color: #0755bd;
+    color: #fff;
+    box-shadow: 0 7px 26px rgb(0 74 173 / 24%);
+  }
+
+  .btn-motion:active {
+    transform: translateY(3px) scale(0.98);
+    box-shadow: 0 0 0 rgb(0 74 173 / 0%);
+    transition-duration: 100ms;
+  }
+}
+
+@keyframes testimonial-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-testimonial-scroll {
+  animation: testimonial-scroll 38s linear infinite;
+}
+
+.animate-testimonial-scroll:hover {
+  animation-play-state: paused;
+}
