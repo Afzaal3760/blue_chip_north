@@ -1,4 +1,4 @@
-﻿import { ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 const quickLinks = [
   { label: 'Home', href: '#home' },
@@ -69,8 +69,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-[#C4D0DD] pt-4 text-center text-xs text-[#657184] sm:flex-row sm:text-left sm:text-sm">
-          <p>Copyright © 2026 BlueChip North LLC</p>
-          <img src="/images/codesinc-logo.png" alt="Designed and hosted by Codesinc" className="h-9 w-auto object-contain" />
+          <p>Copyright � 2026 BlueChip North LLC</p>
+          <a href="https://codes-inc.com/" target="_blank" rel="noreferrer" aria-label="Codesinc, designed and hosted by Codesinc"><img src="/images/codesinc-logo.png" alt="Designed and hosted by Codesinc" className="h-9 w-auto object-contain" /></a>
           <p>Powered by BlueChip North LLC</p>
         </div>
       </div>

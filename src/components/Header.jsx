@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -11,7 +11,31 @@ const navLinks = [
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState(null);
+  const [activeLink, setActiveLink] = useState('Home');
+
+  useEffect(() => {
+    const updateActiveLink = () => {
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let currentLink = navLinks[0].label;
+
+      navLinks.forEach((link) => {
+        const section = document.querySelector(link.href);
+        if (section && section.getBoundingClientRect().top + window.scrollY <= marker) {
+          currentLink = link.label;
+        }
+      });
+
+      setActiveLink(currentLink);
+    };
+
+    updateActiveLink();
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    window.addEventListener('resize', updateActiveLink);
+    return () => {
+      window.removeEventListener('scroll', updateActiveLink);
+      window.removeEventListener('resize', updateActiveLink);
+    };
+  }, []);
 
   return (
     <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8">
@@ -39,14 +63,14 @@ export default function Header() {
                   href={link.href}
                   onClick={() => setActiveLink(link.label)}
                   className={`relative inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
-                    isActive ? 'text-white' : 'text-navy hover:text-primary'
+                    isActive ? 'text-primary' : 'text-navy hover:text-primary'
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="nav-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-primary shadow-sm"
+                      layoutId="nav-underline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                      className="absolute inset-x-4 -bottom-1 h-0.5 rounded-full bg-primary"
                     />
                   )}
                   <span>{link.label}</span>
@@ -73,7 +97,7 @@ export default function Header() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-sm font-extrabold text-navy shadow-sm transition-colors hover:border-primary hover:text-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-sm font-extrabold text-navy shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:shadow-lg"
               >
                 in
               </a>
@@ -83,7 +107,7 @@ export default function Header() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-sm font-extrabold text-navy shadow-sm transition-colors hover:border-primary hover:text-primary"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-sm font-extrabold text-navy shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0866FF] hover:bg-[#0866FF] hover:text-white hover:shadow-lg"
               >
                 f
               </a>
@@ -172,7 +196,7 @@ export default function Header() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="LinkedIn"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1D3559] text-white transition-colors hover:bg-[#0A66C2]"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-sm font-extrabold text-navy shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:shadow-lg"
                   >
                     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.4V11h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.39 4.3 5.5v5.85h-3.55v-5.18c0-1.24-.02-2.83-1.72-2.83-1.72 0-1.98 1.34-1.98 2.74v5.27H9.2v-11Z" /></svg>
                   </a>
@@ -181,7 +205,7 @@ export default function Header() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Facebook"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1D3559] text-white transition-colors hover:bg-[#0866FF]"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200/90 bg-white text-sm font-extrabold text-navy shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#0866FF] hover:bg-[#0866FF] hover:text-white hover:shadow-lg"
                   >
                     <span className="font-sans text-[22px] font-bold leading-none">f</span>
                   </a>

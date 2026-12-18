@@ -59,7 +59,7 @@ export default function Contact() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-6"
           >
-            <div className="rounded-[1.35rem] bg-[#354B63] p-6 text-white shadow-[0_24px_60px_rgba(11,23,61,0.2)] sm:p-7">
+            <div className="rounded-[1.35rem] bg-gradient-to-br from-navy via-[#12345B] to-[#0755BD] p-6 text-white shadow-[0_24px_60px_rgba(11,23,61,0.22)] sm:p-7">
               {submitted ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
                   <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/20 text-accent">
@@ -96,7 +96,7 @@ export default function Contact() {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, name: e.target.value }))
                       }
-                      className="mt-2 min-h-[44px] w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-colors focus:border-accent focus:bg-white/15"
+                      className="mt-2 min-h-[44px] w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder-blue-100/60 outline-none transition-colors focus:border-sky-300 focus:bg-white/15 focus:ring-2 focus:ring-sky-300/20"
                     />
                   </div>
 
@@ -115,7 +115,7 @@ export default function Contact() {
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, email: e.target.value }))
                       }
-                      className="mt-2 min-h-[44px] w-full rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-colors focus:border-accent focus:bg-white/15"
+                      className="mt-2 min-h-[44px] w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder-blue-100/60 outline-none transition-colors focus:border-sky-300 focus:bg-white/15 focus:ring-2 focus:ring-sky-300/20"
                     />
                   </div>
 
@@ -128,13 +128,13 @@ export default function Contact() {
                     </label>
                     <textarea
                       id="contact-message"
-                      rows={3}
+                      rows={2}
                       placeholder="Write here"
                       value={formData.message}
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, message: e.target.value }))
                       }
-                      className="mt-1.5 w-full resize-y rounded-lg border border-white/10 bg-[#26313e] px-4 py-3 text-sm text-white placeholder-slate-400 outline-none transition-all duration-300 focus:border-accent focus:bg-[#303d4d] focus:ring-2 focus:ring-accent/25"
+                      className="mt-1.5 h-[76px] min-h-[76px] max-h-[76px] w-full resize-none rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder-blue-100/60 outline-none transition-all duration-300 focus:border-sky-300 focus:bg-white/15 focus:ring-2 focus:ring-sky-300/20"
                     />
                   </div>
 
@@ -194,8 +194,8 @@ export default function Contact() {
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.35 }}
                   transition={{ type: 'spring', stiffness: 115, damping: 17, delay: index * 0.17 }}
-                  whileHover={{ y: -5, x: 5, scale: 1.015, boxShadow: '0 16px 30px rgba(11, 23, 61, 0.1)', transition: { type: 'spring', stiffness: 280, damping: 20 } }}
-                  className="group flex cursor-default items-center gap-4 rounded-2xl border border-slate-100 bg-[#F4F7FC] p-5 transition-colors duration-300 hover:border-[#c5dcf5] hover:bg-white"
+                  whileHover={{ y: -4, x: 4, scale: 1.01, backgroundColor: '#EAF3FE', borderColor: '#B9D5F5', boxShadow: '0 16px 30px rgba(0, 74, 173, 0.14)', transition: { type: 'spring', stiffness: 280, damping: 20 } }}
+                  className="group flex cursor-default items-center gap-4 rounded-2xl border border-slate-100 bg-[#F4F7FC] p-5 transition-colors duration-300 hover:border-[#B9D5F5] hover:bg-[#EAF3FE]"
                 >
                   <motion.span
                     initial={{ scale: 0.4, rotate: -35 }}
@@ -203,7 +203,7 @@ export default function Contact() {
                     viewport={{ once: true, amount: 0.5 }}
                     transition={{ type: 'spring', stiffness: 260, damping: 13, delay: 0.12 + index * 0.17 }}
                     whileHover={{ scale: 1.12, rotate: -8 }}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#28558c] text-xs font-extrabold text-white shadow-[0_4px_12px_rgba(40,85,140,0.2)] transition-all duration-300 group-hover:bg-primary group-hover:shadow-[0_8px_20px_rgba(0,74,173,0.32)]"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-extrabold text-white shadow-[0_4px_12px_rgba(0,74,173,0.24)] transition-colors duration-300 group-hover:bg-accent group-hover:shadow-[0_8px_20px_rgba(0,136,255,0.35)]"
                   >
                     {step.number}
                   </motion.span>

@@ -1,17 +1,41 @@
-﻿import { ArrowRight, PlayCircle, BarChart2, Users, Headphones, Layers } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowRight, PlayCircle, ChartNoAxesColumnIncreasing, UsersRound, Headphones, Layers3, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const miniFeatures = [
-  { label: 'Grow Sales', icon: BarChart2 },
-  { label: 'Generate Leads', icon: Users },
+  { label: 'Grow Sales', icon: ChartNoAxesColumnIncreasing },
+  { label: 'Generate Leads', icon: UsersRound },
   { label: 'Support Customers', icon: Headphones },
-  { label: 'Scale Operations', icon: Layers },
+  { label: 'Scale Operations', icon: Layers3 },
 ];
 
 const chartBars = [28, 40, 36, 56, 68, 84];
 
 export default function Hero() {
+  const [isOverviewOpen, setIsOverviewOpen] = useState(false);
+  const videoRef = useRef(null);
+
+  const closeOverview = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+    setIsOverviewOpen(false);
+  };
+
+  useEffect(() => {
+    if (!isOverviewOpen) return undefined;
+    const onKeyDown = (event) => { if (event.key === 'Escape') closeOverview(); };
+    document.addEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isOverviewOpen]);
+
   return (
+    <>
     <section
       id="home"
       className="relative flex items-center overflow-hidden bg-gradient-to-br from-[#F4F7FC] via-[#EEF4FD] to-[#BFD7F9] pt-36 pb-28 sm:pt-40 sm:pb-32 lg:min-h-[760px] lg:pt-44 lg:pb-40"
@@ -87,13 +111,10 @@ export default function Hero() {
                 <ArrowRight className="h-4 w-4" />
               </a>
 
-              <a
-                href="#overview"
-                className="inline-flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-transparent px-6 py-3.5 text-sm font-semibold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-[#E4F0FF] hover:text-navy hover:shadow-[0_8px_20px_rgba(11,23,61,0.1)] sm:w-auto"
-              >
+              <button type="button" onClick={() => setIsOverviewOpen(true)} className="inline-flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-transparent px-6 py-3.5 text-sm font-semibold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-[#E4F0FF] hover:text-navy hover:shadow-[0_8px_20px_rgba(11,23,61,0.1)] sm:w-auto">
                 <PlayCircle className="h-4 w-4 text-navy" />
                 <span>Watch Overview</span>
-              </a>
+              </button>
             </div>
 
             {/* 4 Mini Features */}
@@ -157,5 +178,16 @@ export default function Hero() {
         </svg>
       </div>
     </section>
+      <AnimatePresence>
+      {isOverviewOpen && (
+        <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md sm:p-6" role="dialog" aria-modal="true" aria-label="BlueChip North overview video" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeOverview}>
+          <motion.div className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/15" initial={{ opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 8 }} transition={{ duration: 0.22, ease: 'easeOut' }} onClick={(event) => event.stopPropagation()}>
+            <button type="button" onClick={closeOverview} aria-label="Close overview video" className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><X className="h-5 w-5" /></button>
+            <video ref={videoRef} src="/videos/overview.mp4" controls autoPlay playsInline className="aspect-video w-full bg-black object-contain" />
+          </motion.div>
+        </motion.div>
+      )}
+      </AnimatePresence>
+    </>
   );
 }
